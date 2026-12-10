@@ -32,7 +32,7 @@ RUN cargo build --release
 
 
 ## runtime
-FROM alpine:3.24 AS runtime
+FROM alpine:3.25 AS runtime
 
 # install runtime dependencies
 # bind-tools provides dig, used by the HEALTHCHECK below. It used to arrive
