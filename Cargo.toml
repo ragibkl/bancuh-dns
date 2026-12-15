@@ -20,7 +20,7 @@ hickory-server = { version = "0.26", features = ["https-aws-lc-rs"] }
 rustls = "0.23"
 rustls-acme = { version = "0.15", features = ["tokio", "tower"] }
 idna = "1.1"
-itertools = "0.15"
+itertools = "0.16"
 lazy_static = "1.4.0"
 rand = "0.10"
 regex = "1.10.2"
