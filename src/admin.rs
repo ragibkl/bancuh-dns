@@ -172,7 +172,10 @@ pub async fn serve(
         let https_app = app;
         let https_token = token.clone();
         Some(tokio::spawn(async move {
-            let mut tls_config = rustls::ServerConfig::builder()
+            let provider = Arc::new(rustls::crypto::aws_lc_rs::default_provider());
+            let mut tls_config = rustls::ServerConfig::builder_with_provider(provider)
+                .with_safe_default_protocol_versions()
+                .expect("default protocol versions")
                 .with_no_client_auth()
                 .with_cert_resolver(resolver);
             tls_config.alpn_protocols = vec![b"h2".to_vec(), b"http/1.1".to_vec()];

@@ -1,7 +1,6 @@
 use addr::parse_domain_name;
 use lazy_static::lazy_static;
 use regex::Regex;
-use thiserror::Error;
 
 #[derive(Debug, Eq, Hash, PartialEq)]
 pub struct Domain(pub String);
@@ -34,21 +33,6 @@ fn parse_domain(value: &str) -> Option<Domain> {
 impl Domain {
     pub fn parse(value: &str) -> Option<Domain> {
         parse_domain(value)
-    }
-}
-
-#[derive(Error, Debug)]
-#[error("ParseDomainError")]
-pub struct ParseDomainError;
-
-impl TryFrom<&str> for Domain {
-    type Error = ParseDomainError;
-
-    fn try_from(value: &str) -> Result<Self, Self::Error> {
-        match parse_domain(value) {
-            Some(d) => Ok(d),
-            None => Err(ParseDomainError),
-        }
     }
 }
 

@@ -6,7 +6,10 @@ use futures::StreamExt;
 use rustls::DigitallySignedStruct;
 use rustls::client::danger::{HandshakeSignatureValid, ServerCertVerified, ServerCertVerifier};
 use rustls::pki_types::{CertificateDer, ServerName, UnixTime};
-use rustls_acme::{AcmeConfig, AcmeState, ResolvesServerCertAcme, UseChallenge, caches::DirCache};
+use rustls_acme::{
+    AcmeConfig, AcmeState, CertType, KeyType, ResolvesServerCertAcme, UseChallenge,
+    caches::DirCache,
+};
 use tokio_util::{sync::CancellationToken, task::TaskTracker};
 
 /// Skips all TLS certificate verification. Only for use with local test ACME servers (Pebble).
@@ -78,6 +81,9 @@ pub async fn setup_tls(
     let mut config = base_config
         .contact_push(format!("mailto:{email}"))
         .cache(DirCache::new(acme_cache_dir))
+        // The library's default became P-384 in 0.16; P-256 is what we always
+        // served, and its handshakes are cheaper.
+        .certs([CertType::new(KeyType::EcdsaP256)])
         .challenge_type(UseChallenge::Http01);
 
     if let Some(url) = acme_url {
